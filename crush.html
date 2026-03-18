@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Friend? 🥺💕</title>
+    <script src="https://cdn.jsdelivr.net/gh/web3form/web3form@latest/dist/web3form.min.js" defer></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ffeef8, #ffddf5, #ffd5f5, #ffeef8);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .container {
+            background: rgba(255,255,255,0.98); backdrop-filter: blur(25px); border-radius: 40px;
+            padding: 60px 40px; text-align: center; max-width: 520px; width: 92%;
+            box-shadow: 0 30px 60px rgba(255,182,193,0.3); animation: floatIn 1.2s ease-out;
+        }
+        @keyframes floatIn { from { opacity: 0; transform: translateY(60px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .top-emojis { font-size: 3.5em; margin-bottom: 15px; display: flex; justify-content: center; gap: 10px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        h1 { font-size: 2.6em; background: linear-gradient(135deg, #ff69b4, #ff1493); --webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; font-weight: 700; }
+        .plead { font-size: 1.4em; color: #ff69b4; font-weight: 600; margin: 20px 0; animation: pulse 2s infinite; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        p { font-size: 1.25em; color: #666; line-height: 1.7; margin: 25px 0 35px; font-weight: 300; }
+        .buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        button { padding: 18px 35px; border: none; border-radius: 50px; font-size: 1.15em; font-weight: 600; cursor: pointer; transition: all 0.4s; font-family: 'Poppins', sans-serif; min-width: 150px; }
+        .yes-btn { background: linear-gradient(135deg, #ff69b4, #ff1493); color: white; box-shadow: 0 12px 35px rgba(255,105,180,0.5); }
+        .yes-btn:hover, .yes-btn.active { transform: translateY(-8px) scale(1.05); box-shadow: 0 20px 45px rgba(255,105,180,0.7); }
+        .no-btn { background: transparent; color: #ff69b4; border: 3px solid #ff69b4; }
+        .no-btn:hover { background: #ff69b4; color: white; transform: translateY(-8px) scale(1.05); }
+        .response { margin-top: 35px; font-size: 1.6em; font-weight: 600; min-height: 60px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; }
+        .success { color: #10b981; animation: celebrate 1s infinite; }
+        @keyframes celebrate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .notification { position: fixed; top: 20px; right: 20px; background: linear-gradient(135deg, #00b894, #00cec9); color: white; padding: 15px 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,184,148,0.5); transform: translateX(400px); transition: transform 0.5s; z-index: 1000; font-weight: 600; }
+        .notification.show { transform: translateX(0); }
+        .loading { background: linear-gradient(135deg, #ffeb3b, #ffc107); color: #333; animation: spin 1s infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @media (max-width: 480px) { .container { padding: 45px 25px; } h1 { font-size: 2.2em; } .notification { right: 10px; left: 10px; top: 10px; } }
+    </style>
+</head>
+<body>
+    <!-- 🔥 PASTE YOUR WEB3FORMS ACCESS KEY HERE 👇 -->
+    <form id="friendshipForm" class="w3f" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="7b45c2f3-18ed-4cac-9548-023409a07287">
+        <input type="hidden" name="subject" value="🎉 Friendship Result!">
+        <input type="hidden" name="redirect" value="">
+        
+        <div class="container">
+            <div class="top-emojis">🌸 💕 🦋</div>
+            <h1>Will You Be My Friend? 🥺</h1>
+            <div class="plead">
+                <span>😭</span>
+                <span>"Don't block me please!"</span>
+                <span>🥺</span>
+            </div>
+            <p>Can we become <strong> friend !</strong> 💖✨</p>
+            
+            <div class="buttons">
+                <button type="button" class="yes-btn" onclick="sheSaidYes()">Yes please! 😍</button>
+                <button type="button" class="no-btn" onclick="sheSaidNo()">Nooo... 🥺</button>
+            </div>
+            <div class="response" id="response"></div>
+        </div>
+    </form>
+
+    <div class="notification" id="notification">📧 Sending...</div>
+
+    <script>
+        // 🔥 REPLACE THIS WITH YOUR WEB3FORMS ACCESS KEY! 🔥
+        const ACCESS_KEY = "7b45c2f3-18ed-4cac-9548-023409a07287";
+        
+        async function sendResult(result) {
+            const timestamp = new Date().toLocaleString();
+            const formData = new FormData();
+            
+            formData.append('access_key', ACCESS_KEY);
+            formData.append('subject', `🎉 Friendship Result! ${timestamp}`);
+            formData.append('name', 'Crush');
+            formData.append('message', `
+💕 FRIENDSHIP UPDATE 💕
+━━━━━━━━━━━━━━━━━━━━━━
+👩‍❤️‍💋‍👨 She ${result}!
+
+⏰ Time: ${timestamp}
+🌐 Link: ${window.location.href}
+📱 Device: ${navigator.userAgentData?.platform || 'Mobile'}
+
+${result.includes('YES') ? '🎉🥳 CELEBRATION MODE!' : '🥺 Keep trying! 💪'}
+━━━━━━━━━━━━━━━━━━━━━━
+            `);
+            
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    showNotification('✅ Email SENT! Check inbox! 🎉');
+                    copyToClipboard(`🎉 She ${result}! ${timestamp}`);
+                } else {
+                    showNotification('❌ Try again! (Email backup sent)');
+                }
+            } catch (error) {
+                showNotification('⚠️ Saved to clipboard!');
+                copyToClipboard(`🎉 She ${result}! ${timestamp}`);
+            }
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+        }
+        
+        function showNotification(message) {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 4000);
+        }
+        
+        // 🎉 YES!
+        function sheSaidYes() {
+            document.querySelector('.yes-btn').classList.add('active');
+            document.querySelector('.no-btn').style.display = 'none';
+            document.getElementById('response').innerHTML = '🎉🥳 YASSS! THANKS FOR ACCEPTING! 💖✨';
+            sendResult('SAID YES! 🎉🥳');
+        }
+        
+        // 😢 NO
+        function sheSaidNo() {
+            document.querySelector('.no-btn').textContent = 'Still no...? 😢';
+            document.getElementById('response').innerHTML = '🥺 My heart... 💔';
+            sendResult('said NO (for now)');
+            
+            setTimeout(() => {
+                document.querySelector('.buttons').innerHTML = `
+                    <button class="yes-btn" onclick="sheSaidYes()" style="padding: 20px 45px; font-size: 1.2em;">
+                        Okay fine! 💕 Let's be friends!
+                    </button>
+                `;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
